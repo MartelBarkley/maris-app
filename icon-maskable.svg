@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="url(#g)"/>
+  <defs>
+    <radialGradient id="g" cx="40%" cy="35%">
+      <stop offset="0%" stop-color="#f4a0c4"/>
+      <stop offset="100%" stop-color="#b5125b"/>
+    </radialGradient>
+  </defs>
+  <text x="256" y="300" font-family="Georgia, serif" font-size="160" font-weight="bold"
+        text-anchor="middle" fill="white" letter-spacing="-4">SM</text>
+</svg>

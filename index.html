@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>Slayed by Mari</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#e8679e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Slayed by Mari" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── Reset & Base ─────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --pink: #e8679e;
+        --pink2: #b5125b;
+        --dark: #0d0a18;
+        --gold: #f0c84a;
+        --light: #f7f1f5;
+        --text: #18101e;
+        --muted: #9078a0;
+        --card: #ffffff;
+        --radius: 20px;
+        --shadow: 0 2px 16px rgba(160, 70, 120, 0.09);
+        --shadow-lg: 0 8px 32px rgba(160, 70, 120, 0.16);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+        background: var(--light);
+        color: var(--text);
+        max-width: 430px;
+        margin: 0 auto;
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 15% 0%,
+            rgba(232, 103, 158, 0.07) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 100%,
+            rgba(181, 18, 91, 0.05) 0%,
+            transparent 55%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        padding-bottom: 100px;
+      }
+
+      /* ── Page Transitions ────────────────────────────────────────── */
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+        animation: pageIn 0.22s ease;
+      }
+      @keyframes pageIn {
+        from {
+          opacity: 0;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── Hero ────────────────────────────────────────────────────── */
+      .hero {
+        background: linear-gradient(
+          160deg,
+          #0d0a18 0%,
+          #2a0830 55%,
+          #6e1852 100%
+        );
+        color: white;
+        padding: 52px 24px 44px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -90px;
+        right: -90px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(240, 200, 74, 0.14) 0%,
+          transparent 68%
+        );
+        border-radius: 50%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -70px;
+        left: -70px;
+        width: 240px;
+        height: 240px;
+        background: radial-gradient(
+          circle,
+          rgba(232, 103, 158, 0.15) 0%,
+          transparent 68%
+        );
+        border-radius: 50%;
+      }
+      .hero-orb {
+        position: absolute;
+        top: 40%;
+        right: -20px;
+        width: 140px;
+        height: 140px;
+        background: radial-gradient(
+          circle,
+          rgba(181, 18, 91, 0.12) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .hero-avatar {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(240, 200, 74, 0.14);
+        border: 1px solid rgba(240, 200, 74, 0.35);
+        color: var(--gold);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 20px;
+        margin-bottom: 14px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero h1 {
+        font-size: 2.55rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero h1 span {
+        background: linear-gradient(130deg, var(--gold) 20%, #f5934a 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero p {
+        font-size: 0.85rem;
+        opacity: 0.6;
+        margin-bottom: 26px;
+        letter-spacing: 0.04em;
+        font-weight: 500;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--pink), var(--pink2));
+        color: white;
+        text-decoration: none;
+        padding: 14px 34px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: 0 8px 28px rgba(232, 103, 158, 0.5);
+        transition:
+          transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1),
+          box-shadow 0.2s;
+        letter-spacing: 0.01em;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-btn:active {
+        transform: scale(0.95);
+        box-shadow: 0 4px 14px rgba(232, 103, 158, 0.35);
+      }
+
+      /* ── Bottom Nav (floating pill) ──────────────────────────────── */
+      .bottom-nav {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 32px);
+        max-width: 398px;
+        background: rgba(10, 6, 18, 0.86);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        display: flex;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 8px 40px rgba(0, 0, 0, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        z-index: 100;
+        padding: 5px;
+        gap: 2px;
+      }
+      .nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 9px 4px 7px;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.38);
+        font-size: 0.58rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        transition: color 0.2s;
+        border: none;
+        background: none;
+        border-radius: 22px;
+        text-decoration: none;
+        font-family: inherit;
+      }
+      .nav-item .icon {
+        font-size: 1.2rem;
+        margin-bottom: 2px;
+        transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      .nav-item.active {
+        color: white;
+        background: rgba(232, 103, 158, 0.22);
+      }
+      .nav-item.active .icon {
+        transform: scale(1.15);
+      }
+      .nav-item:not(.active):hover {
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      /* ── Section Base ────────────────────────────────────────────── */
+      .section {
+        padding: 28px 20px 12px;
+      }
+      .section-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 3px;
+        letter-spacing: -0.025em;
+      }
+      .section-sub {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+        font-weight: 500;
+      }
+
+      /* ── Services ────────────────────────────────────────────────── */
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .service-card {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 20px 14px 16px;
+        box-shadow:
+          0 1px 8px rgba(0, 0, 0, 0.05),
+          0 4px 16px rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        transition: all 0.22s cubic-bezier(0.34, 1.2, 0.64, 1);
+        border: 1.5px solid rgba(200, 160, 190, 0.12);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(232, 103, 158, 0.06) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .service-card:active,
+      .service-card.selected {
+        transform: scale(0.96);
+        box-shadow: 0 6px 28px rgba(232, 103, 158, 0.2);
+        border-color: rgba(232, 103, 158, 0.5);
+      }
+      .service-card:active::before,
+      .service-card.selected::before {
+        opacity: 1;
+      }
+      .service-card .emoji {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 1.5rem;
+      }
+      .service-card:nth-child(1) .emoji {
+        background: linear-gradient(135deg, #fce4ec, #ffd6e7);
+      }
+      .service-card:nth-child(2) .emoji {
+        background: linear-gradient(135deg, #ede7f6, #d8ccf5);
+      }
+      .service-card:nth-child(3) .emoji {
+        background: linear-gradient(135deg, #e3f2fd, #bbd6f5);
+      }
+      .service-card:nth-child(4) .emoji {
+        background: linear-gradient(135deg, #fff8e1, #ffe98a);
+      }
+      .service-card:nth-child(5) .emoji {
+        background: linear-gradient(135deg, #e8f5e9, #b8debb);
+      }
+      .service-card:nth-child(6) .emoji {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      }
+      .service-card:nth-child(7) .emoji {
+        background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+      }
+      .service-card:nth-child(8) .emoji {
+        background: linear-gradient(135deg, #f3e5f5, #ce93d8);
+      }
+      .service-card h3 {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+        letter-spacing: -0.01em;
+      }
+      .service-card .price {
+        font-size: 0.8rem;
+        color: var(--pink);
+        font-weight: 800;
+      }
+      .service-card .duration {
+        font-size: 0.68rem;
+        color: var(--muted);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+
+      /* ── Back Button ─────────────────────────────────────────────── */
+      .back-btn {
+        background: white;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--text);
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: inherit;
+        padding: 8px 16px 8px 12px;
+        border-radius: 50px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 16px;
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s;
+        letter-spacing: -0.01em;
+      }
+      .back-btn:active {
+        transform: scale(0.96);
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+      }
+      .back-btn .chevron {
+        font-size: 1.1rem;
+        line-height: 1;
+        color: var(--pink);
+      }
+
+      /* ── Booking Form ────────────────────────────────────────────── */
+      .booking-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 24px 20px;
+        margin: 0 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(200, 160, 190, 0.1);
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 7px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1.5px solid rgba(200, 160, 190, 0.2);
+        border-radius: 14px;
+        font-size: 0.9rem;
+        font-family: inherit;
+        font-weight: 500;
+        color: var(--text);
+        background: var(--light);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s,
+          background 0.15s;
+        outline: none;
+        -webkit-appearance: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 3px rgba(232, 103, 158, 0.12);
+        background: white;
+      }
+      .form-group textarea {
+        height: 88px;
+        resize: none;
+      }
+      .form-group select {
+        cursor: pointer;
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, var(--pink), var(--pink2));
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 50px;
+        font-size: 0.98rem;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: inherit;
+        box-shadow: 0 6px 24px rgba(232, 103, 158, 0.42);
+        transition:
+          transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1),
+          box-shadow 0.2s;
+        letter-spacing: 0.02em;
+        margin-top: 6px;
+      }
+      .submit-btn:active {
+        transform: scale(0.97);
+        box-shadow: 0 3px 12px rgba(232, 103, 158, 0.3);
+      }
+
+      /* ── Toast ───────────────────────────────────────────────────── */
+      .toast {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-90px);
+        background: rgba(10, 6, 18, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        color: white;
+        padding: 13px 22px;
+        border-radius: 50px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 200;
+        transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        white-space: nowrap;
+        max-width: 90%;
+        text-align: center;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast .check {
+        color: #6ee7b7;
+        margin-right: 6px;
+      }
+
+      /* ── Contact Cards ───────────────────────────────────────────── */
+      .contact-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        margin: 0 0 10px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(200, 160, 190, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: var(--text);
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s;
+      }
+      .contact-card:active {
+        transform: scale(0.98);
+        box-shadow: var(--shadow-lg);
+      }
+      .contact-card-arrow {
+        margin-left: auto;
+        color: var(--muted);
+        opacity: 0.45;
+        font-size: 0.9rem;
+      }
+      .contact-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+      .contact-icon.pink {
+        background: #fce4ec;
+      }
+      .contact-icon.green {
+        background: #e8f5e9;
+      }
+      .contact-icon.blue {
+        background: #e3f2fd;
+      }
+      .contact-icon.purple {
+        background: #f3e5f5;
+      }
+      .contact-label {
+        font-size: 0.68rem;
+        color: var(--muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .contact-value {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+
+      .contact-message-form {
+        background: white;
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(200, 160, 190, 0.1);
+      }
+      .contact-message-form h3 {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      /* ── Hours card ──────────────────────────────────────────────── */
+      .hours-card {
+        background: linear-gradient(145deg, var(--dark), #2e0c2e);
+        border-radius: var(--radius);
+        padding: 20px 18px;
+        color: white;
+        margin-bottom: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .hours-card h3 {
+        font-size: 0.95rem;
+        font-weight: 800;
+        margin-bottom: 14px;
+        letter-spacing: -0.01em;
+      }
+      .hours-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.82rem;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .hours-row:last-child {
+        border-bottom: none;
+      }
+      .hours-row .day {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 500;
+      }
+      .hours-row .time {
+        font-weight: 700;
+        color: var(--gold);
+        font-size: 0.78rem;
+      }
+
+      /* ── Policies ────────────────────────────────────────────────── */
+      .policy-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 18px 18px 18px 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(200, 160, 190, 0.1);
+        border-left: 3px solid var(--pink);
+        margin-bottom: 10px;
+      }
+      .policy-card h3 {
+        font-size: 0.88rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: -0.01em;
+      }
+      .policy-card p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.6;
+        font-weight: 500;
+      }
+
+      /* ── Scrollbar ───────────────────────────────────────────────── */
+      ::-webkit-scrollbar {
+        width: 3px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--pink);
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toast" id="toast">
+      <span class="check">✓</span> <span id="toast-msg">Done!</span>
+    </div>
+
+    <main>
+      <!-- ══ HOME ══════════════════════════════════════════════════ -->
+      <div class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-orb"></div>
+          <div class="hero-avatar">✨</div>
+          <div class="hero-badge">✨ Now Booking</div>
+          <h1>Slayed by<br /><span>Mari</span></h1>
+          <p>Hair · Lashes · Beauty · Confidence</p>
+          <a
+            href="#"
+            class="hero-btn"
+            onclick="
+              navigate('book');
+              return false;
+            "
+            >Book Appointment</a
+          >
+        </div>
+
+        <div class="section">
+          <div class="section-title">Services</div>
+          <div class="section-sub">Tap a service to book</div>
+          <div class="services-grid">
+            <div class="service-card" onclick="selectAndBook('Knotless')">
+              <div class="emoji">💫</div>
+              <h3>Knotless Braids</h3>
+              <div class="price">$115</div>
+              <div class="duration">4–6 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('Box')">
+              <div class="emoji">🌟</div>
+              <h3>Box Braids</h3>
+              <div class="price">$100</div>
+              <div class="duration">3–5 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('Lashes')">
+              <div class="emoji">👁️</div>
+              <h3>Lashes</h3>
+              <div class="price">$25</div>
+              <div class="duration">1–1.5 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('Ponytail')">
+              <div class="emoji">🎀</div>
+              <h3>Ponytail</h3>
+              <div class="price">$85</div>
+              <div class="duration">1–2 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('Alicia Keys')">
+              <div class="emoji">✨</div>
+              <h3>Alicia Keys Braids</h3>
+              <div class="price">$150</div>
+              <div class="duration">3–5 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('2 Braids')">
+              <div class="emoji">🔀</div>
+              <h3>2 Braids</h3>
+              <div class="price">$65</div>
+              <div class="duration">1–2 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('Quick Weave')">
+              <div class="emoji">💇🏾‍♀️</div>
+              <h3>Quick Weave</h3>
+              <div class="price">$150</div>
+              <div class="duration">2–3 hrs</div>
+            </div>
+            <div class="service-card" onclick="selectAndBook('Fulani')">
+              <div class="emoji">👑</div>
+              <h3>Fulani Braids</h3>
+              <div class="price">$125</div>
+              <div class="duration">3–5 hrs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="padding-top: 10px">
+          <div class="section-title">Get In Touch</div>
+          <div class="section-sub">Questions? I got you ✨</div>
+          <a
+            href="https://instagram.com/emariaye.renee"
+            target="_blank"
+            class="contact-card"
+          >
+            <div class="contact-icon purple">📸</div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value">@emariaye.renee</div>
+            </div>
+            <div class="contact-card-arrow">›</div>
+          </a>
+        </div>
+      </div>
+      <!-- end HOME -->
+
+      <!-- ══ BOOK ══════════════════════════════════════════════════ -->
+      <div class="page" id="page-book">
+        <div class="section">
+          <button class="back-btn" onclick="navigate('home')">
+            <span class="chevron">‹</span> Back
+          </button>
+          <div class="section-title">Book an Appointment</div>
+          <div class="section-sub">
+            Fill out the form and I'll confirm ASAP 💕
+          </div>
+        </div>
+
+        <div class="booking-section">
+          <form id="booking-form" onsubmit="submitBooking(event)">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input
+                type="text"
+                id="book-name"
+                placeholder="First &amp; Last Name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Service</label>
+              <select id="book-service" required>
+                <option value="" disabled selected>Choose a service…</option>
+                <option>Knotless Braids – $115</option>
+                <option>Box Braids – $100</option>
+                <option>Lashes – $25</option>
+                <option>Ponytail – $85</option>
+                <option>Alicia Keys Braids – $150</option>
+                <option>2 Braids – $65</option>
+                <option>Quick Weave – $150</option>
+                <option>Fulani Braids – $125</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input type="date" id="book-date" required />
+            </div>
+
+            <div class="form-group">
+              <label>Preferred Time</label>
+              <select id="book-time" required>
+                <option value="" disabled selected>Choose a time…</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Notes (optional)</label>
+              <textarea
+                id="book-notes"
+                placeholder="Hair length, lash style inspo, allergies, anything I should know…"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              ✨ Request Appointment
+            </button>
+          </form>
+        </div>
+
+        <div class="section" style="padding-top: 20px">
+          <div class="policy-card">
+            <h3>📌 Deposit Policy</h3>
+            <p>
+              A 50% deposit is required to hold your appointment. Deposits are
+              non-refundable but transferable with 24 hrs notice.
+            </p>
+          </div>
+          <div class="policy-card">
+            <h3>⏰ Cancellation Policy</h3>
+            <p>
+              Please cancel or reschedule at least 24 hours in advance. Late
+              cancellations may forfeit your deposit.
+            </p>
+          </div>
+          <div class="policy-card">
+            <h3>✨ Hair Policy</h3>
+            <p>
+              Come with clean, detangled hair. Braiding hair is NOT included
+              unless otherwise arranged. Extensions for lashes are included.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- end BOOK -->
+
+      <!-- ══ GALLERY ════════════════════════════════════════════════ -->
+      <div class="page" id="page-gallery">
+        <div class="section">
+          <div class="section-title">My Work ✨</div>
+          <div class="section-sub">Check out my latest looks</div>
+          <div
+            style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px"
+          >
+            <div
+              style="
+                background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              💅
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              👁️
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              🌟
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              ✨
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #fce4ec, #f48fb1);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              💇🏾‍♀️
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #fff9c4, #fff176);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              🎀
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #f1f8e9, #dcedc8);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              💆🏾‍♀️
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #fbe9e7, #ffccbc);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              👑
+            </div>
+            <div
+              style="
+                background: linear-gradient(135deg, #f3e5f5, #ce93d8);
+                aspect-ratio: 1;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+              "
+            >
+              🌸
+            </div>
+          </div>
+          <p
+            style="
+              text-align: center;
+              margin-top: 18px;
+              font-size: 0.78rem;
+              color: var(--muted);
+              font-weight: 500;
+            "
+          >
+            📸 Replace these placeholders with your real photos!<br /><br />
+            <a
+              href="https://instagram.com/emariaye.renee"
+              target="_blank"
+              style="
+                color: var(--pink);
+                font-weight: 700;
+                text-decoration: none;
+              "
+              >Follow me on Instagram →</a
+            >
+          </p>
+        </div>
+      </div>
+      <!-- end GALLERY -->
+
+      <!-- ══ CONTACT ════════════════════════════════════════════════ -->
+      <div class="page" id="page-contact">
+        <div class="section">
+          <div class="section-title">Contact Me</div>
+          <div class="section-sub">I respond fast 💬</div>
+
+          <a
+            href="https://instagram.com/emariaye.renee"
+            target="_blank"
+            class="contact-card"
+          >
+            <div class="contact-icon purple">📸</div>
+            <div>
+              <div class="contact-label">Instagram DM</div>
+              <div class="contact-value">@emariaye.renee</div>
+            </div>
+            <div class="contact-card-arrow">›</div>
+          </a>
+
+          <a href="mailto:brownemariaye@gmail.com" class="contact-card">
+            <div class="contact-icon blue">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">brownemariaye@gmail.com</div>
+            </div>
+            <div class="contact-card-arrow">›</div>
+          </a>
+        </div>
+
+        <div class="section" style="padding-top: 0">
+          <div class="hours-card">
+            <h3>🕐 Hours of Operation</h3>
+            <div class="hours-row">
+              <span class="day">Monday</span
+              ><span class="time">By Appointment</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Tuesday</span
+              ><span class="time">By Appointment</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Wednesday</span
+              ><span class="time">By Appointment</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Thursday</span
+              ><span class="time">By Appointment</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Friday</span
+              ><span class="time">By Appointment</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Saturday</span><span class="time">Closed</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Sunday</span><span class="time">Closed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="padding-top: 0">
+          <div class="contact-message-form">
+            <h3>Send Me a Message 💌</h3>
+            <form onsubmit="submitContact(event)">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input
+                  type="text"
+                  id="c-name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Phone / Instagram</label>
+                <input
+                  type="text"
+                  id="c-contact"
+                  placeholder="Best way to reach you"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea
+                  id="c-message"
+                  placeholder="Ask me anything…"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Send Message 💌</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- end CONTACT -->
+    </main>
+
+    <!-- ── BOTTOM NAV ─────────────────────────────────────────────── -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-home" onclick="navigate('home')">
+        <span class="icon">🏠</span>Home
+      </button>
+      <button class="nav-item" id="nav-book" onclick="navigate('book')">
+        <span class="icon">📅</span>Book
+      </button>
+      <button class="nav-item" id="nav-gallery" onclick="navigate('gallery')">
+        <span class="icon">✨</span>Gallery
+      </button>
+      <button class="nav-item" id="nav-contact" onclick="navigate('contact')">
+        <span class="icon">💬</span>Contact
+      </button>
+    </nav>
+
+    <script>
+      const FORMSUBMIT_URL =
+        "https://formsubmit.co/ajax/brownemariaye@gmail.com";
+
+      // ── Navigation ────────────────────────────────────────────────────
+      function navigate(page) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById("page-" + page).classList.add("active");
+        document.getElementById("nav-" + page).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function selectAndBook(serviceName) {
+        navigate("book");
+        setTimeout(() => {
+          const sel = document.getElementById("book-service");
+          for (let opt of sel.options) {
+            if (opt.text.startsWith(serviceName)) {
+              opt.selected = true;
+              break;
+            }
+          }
+        }, 100);
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3200);
+      }
+
+      // ── Booking form → email ──────────────────────────────────────────
+      function submitBooking(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector(".submit-btn");
+        const name = document.getElementById("book-name").value.trim();
+        const service = document.getElementById("book-service").value;
+        const date = document.getElementById("book-date").value;
+        const time = document.getElementById("book-time").value;
+        const notes = document.getElementById("book-notes").value.trim();
+
+        btn.textContent = "Sending…";
+        btn.disabled = true;
+
+        const bookingPayload = {
+          _subject: "💅 New Booking Request – Slayed by Mari",
+          Name: name,
+          Service: service,
+          Date: date,
+          Time: time,
+          Notes: notes || "None",
+        };
+        console.log("[Booking] Sending to:", FORMSUBMIT_URL);
+        console.log("[Booking] Payload:", bookingPayload);
+
+        fetch(FORMSUBMIT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(bookingPayload),
+        })
+          .then((r) => {
+            console.log("[Booking] HTTP status:", r.status, r.statusText);
+            return r.text();
+          })
+          .then((raw) => {
+            console.log("[Booking] Raw response:", raw);
+            const data = JSON.parse(raw);
+            console.log("[Booking] Parsed data:", data);
+            if (data.success === "true" || data.success === true) {
+              document.getElementById("booking-form").reset();
+              showToast("Booking request sent! I'll confirm soon 💕");
+            } else {
+              showToast("Something went wrong — please try again.");
+            }
+          })
+          .catch((err) => {
+            console.error("[Booking] Error:", err);
+            showToast("Something went wrong — please try again.");
+          })
+          .finally(() => {
+            btn.textContent = "✨ Request Appointment";
+            btn.disabled = false;
+          });
+      }
+
+      // ── Contact form → email ──────────────────────────────────────────
+      function submitContact(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector(".submit-btn");
+        const name = document.getElementById("c-name").value.trim();
+        const contact = document.getElementById("c-contact").value.trim();
+        const message = document.getElementById("c-message").value.trim();
+
+        btn.textContent = "Sending…";
+        btn.disabled = true;
+
+        const contactPayload = {
+          _subject: "💬 New Message – Slayed by Mari",
+          Name: name,
+          Contact: contact,
+          Message: message,
+        };
+        console.log("[Contact] Sending to:", FORMSUBMIT_URL);
+        console.log("[Contact] Payload:", contactPayload);
+
+        fetch(FORMSUBMIT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(contactPayload),
+        })
+          .then((r) => {
+            console.log("[Contact] HTTP status:", r.status, r.statusText);
+            return r.text();
+          })
+          .then((raw) => {
+            console.log("[Contact] Raw response:", raw);
+            const data = JSON.parse(raw);
+            console.log("[Contact] Parsed data:", data);
+            if (data.success === "true" || data.success === true) {
+              e.target.reset();
+              showToast("Message sent! Talk soon 💬");
+            } else {
+              showToast("Something went wrong — please try again.");
+            }
+          })
+          .catch((err) => {
+            console.error("[Contact] Error:", err);
+            showToast("Something went wrong — please try again.");
+          })
+          .finally(() => {
+            btn.textContent = "Send Message 💌";
+            btn.disabled = false;
+          });
+      }
+
+      document.getElementById("book-date").min = new Date()
+        .toISOString()
+        .split("T")[0];
+
+      // ── Register Service Worker (PWA) ─────────────────────────────────
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js");
+      }
+    </script>
+  </body>
+</html>
